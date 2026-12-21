@@ -166,7 +166,7 @@ export const productsList: Product[] = [
     title: 'e-CPF A3 com Cartão e Leitora',
     subtitle: 'Kit Completo: Cartão Smartcard + Leitora USB',
     mediaType: 'leitora',
-    image: '/images/produtos/cartao-pendrive.png',
+    image: '/images/produtos/leitora-cartao.png',
     description: 'Solução completa com cartão e a leitora USB pronta para uso imediato no seu computador.',
     variants: [
       {
@@ -305,7 +305,7 @@ export const productsList: Product[] = [
     title: 'e-CNPJ A3 com Cartão e Leitora',
     subtitle: 'Kit Completo Empresarial',
     mediaType: 'leitora',
-    image: '/images/produtos/cartao-pendrive.png',
+    image: '/images/produtos/leitora-cartao.png',
     description: 'Equipe o setor contábil/financeiro com kit completo de leitora USB e cartão com chip.',
     variants: [
       {
@@ -391,7 +391,7 @@ export const productsList: Product[] = [
     title: 'Certificado OAB com Cartão e Leitora',
     subtitle: 'Kit Completo para Advogados e Médicos',
     mediaType: 'leitora',
-    image: '/images/produtos/cartao-pendrive.png',
+    image: '/images/produtos/leitora-cartao.png',
     description: 'Kit completo com leitora USB para usar a carteira do conselho profissional no notebook.',
     variants: [
       {
