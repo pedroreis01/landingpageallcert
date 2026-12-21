@@ -1,9 +1,12 @@
+import { whatsappCompra } from './site';
+
 export interface ProductVariant {
   years?: number;
   transactions?: number;
   label: string;
   price: string;
-  checkoutUrl: string;
+  /** Se omitido, é gerado o link de compra pelo WhatsApp (whatsappCompra). */
+  checkoutUrl?: string;
 }
 
 export interface Product {
@@ -19,7 +22,7 @@ export interface Product {
   featured?: boolean;
 }
 
-export const productsList: Product[] = [
+const rawProducts: Product[] = [
   // --- PESSOA FÍSICA (e-CPF) ---
   {
     id: 'ecpf-a1',
@@ -35,8 +38,7 @@ export const productsList: Product[] = [
       {
         years: 1,
         label: '1 Ano',
-        price: 'R$ 120,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6Mjh9'
+        price: 'R$ 120,00'
       }
     ]
   },
@@ -54,20 +56,17 @@ export const productsList: Product[] = [
       {
         transactions: 5,
         label: '5 Transações',
-        price: 'R$ 50,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6NDB9'
+        price: 'R$ 50,00'
       },
       {
         transactions: 50,
         label: '50 Transações',
-        price: 'R$ 100,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6Mzh9'
+        price: 'R$ 100,00'
       },
       {
         transactions: 5000,
         label: '5000 Transações',
-        price: 'R$ 150,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6Mzl9'
+        price: 'R$ 150,00'
       }
     ]
   },
@@ -83,20 +82,17 @@ export const productsList: Product[] = [
       {
         years: 1,
         label: '1 Ano',
-        price: 'R$ 150,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6NDl9'
+        price: 'R$ 150,00'
       },
       {
         years: 2,
         label: '2 Anos',
-        price: 'R$ 160,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MjJ9'
+        price: 'R$ 160,00'
       },
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 180,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MjV9'
+        price: 'R$ 180,00'
       }
     ]
   },
@@ -114,20 +110,17 @@ export const productsList: Product[] = [
       {
         years: 1,
         label: '1 Ano',
-        price: 'R$ 240,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6NTB9'
+        price: 'R$ 240,00'
       },
       {
         years: 2,
         label: '2 Anos',
-        price: 'R$ 280,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MTl9'
+        price: 'R$ 280,00'
       },
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 310,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MjF9'
+        price: 'R$ 310,00'
       }
     ]
   },
@@ -143,20 +136,17 @@ export const productsList: Product[] = [
       {
         years: 1,
         label: '1 Ano',
-        price: 'R$ 180,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6NTF9'
+        price: 'R$ 180,00'
       },
       {
         years: 2,
         label: '2 Anos',
-        price: 'R$ 200,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6NDF9'
+        price: 'R$ 200,00'
       },
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 210,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MjR9'
+        price: 'R$ 210,00'
       }
     ]
   },
@@ -172,20 +162,17 @@ export const productsList: Product[] = [
       {
         years: 1,
         label: '1 Ano',
-        price: 'R$ 250,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MTMn0='
+        price: 'R$ 250,00'
       },
       {
         years: 2,
         label: '2 Anos',
-        price: 'R$ 290,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MjB9'
+        price: 'R$ 290,00'
       },
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 310,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6IzfQ=='
+        price: 'R$ 310,00'
       }
     ]
   },
@@ -205,8 +192,7 @@ export const productsList: Product[] = [
       {
         years: 1,
         label: '1 Ano',
-        price: 'R$ 200,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6N30='
+        price: 'R$ 200,00'
       }
     ]
   },
@@ -222,20 +208,17 @@ export const productsList: Product[] = [
       {
         years: 1,
         label: '1 Ano',
-        price: 'R$ 210,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6NDV9'
+        price: 'R$ 210,00'
       },
       {
         years: 2,
         label: '2 Anos',
-        price: 'R$ 230,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MTN9'
+        price: 'R$ 230,00'
       },
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 260,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MTR9'
+        price: 'R$ 260,00'
       }
     ]
   },
@@ -253,20 +236,17 @@ export const productsList: Product[] = [
       {
         years: 1,
         label: '1 Ano',
-        price: 'R$ 280,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6NDZ9'
+        price: 'R$ 280,00'
       },
       {
         years: 2,
         label: '2 Anos',
-        price: 'R$ 310,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MTB9'
+        price: 'R$ 310,00'
       },
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 380,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MTZ9'
+        price: 'R$ 380,00'
       }
     ]
   },
@@ -282,20 +262,17 @@ export const productsList: Product[] = [
       {
         years: 1,
         label: '1 Ano',
-        price: 'R$ 220,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6NDd9'
+        price: 'R$ 220,00'
       },
       {
         years: 2,
         label: '2 Anos',
-        price: 'R$ 250,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MTJ9'
+        price: 'R$ 250,00'
       },
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 290,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MTd9'
+        price: 'R$ 290,00'
       }
     ]
   },
@@ -311,20 +288,17 @@ export const productsList: Product[] = [
       {
         years: 1,
         label: '1 Ano',
-        price: 'R$ 290,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6NDh9'
+        price: 'R$ 290,00'
       },
       {
         years: 2,
         label: '2 Anos',
-        price: 'R$ 320,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MTF9'
+        price: 'R$ 320,00'
       },
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 400,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6MTV9'
+        price: 'R$ 400,00'
       }
     ]
   },
@@ -344,8 +318,7 @@ export const productsList: Product[] = [
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 120,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6NTh9'
+        price: 'R$ 120,00'
       }
     ]
   },
@@ -363,8 +336,7 @@ export const productsList: Product[] = [
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 180,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6NTl9'
+        price: 'R$ 180,00'
       }
     ]
   },
@@ -380,8 +352,7 @@ export const productsList: Product[] = [
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 150,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6RwfQ=='
+        price: 'R$ 150,00'
       }
     ]
   },
@@ -397,8 +368,7 @@ export const productsList: Product[] = [
       {
         years: 3,
         label: '3 Anos',
-        price: 'R$ 225,00',
-        checkoutUrl: 'https://arallcert.gestao.plus/loja/checkout?p=&item=eyJyYW1vX2F0aXZpZGFkZV9pZCI6MTIsImNhdGVnb3JpYV9pZCI6MiwiaXRlbV9pZCI6ExfQ=='
+        price: 'R$ 225,00'
       }
     ]
   },
@@ -424,6 +394,15 @@ export const productsList: Product[] = [
     ]
   }
 ];
+
+// Loja do Gestão Online encerrada: variantes sem checkoutUrl compram pelo WhatsApp.
+export const productsList: Product[] = rawProducts.map((p) => ({
+  ...p,
+  variants: p.variants.map((v) => ({
+    ...v,
+    checkoutUrl: v.checkoutUrl ?? whatsappCompra(p.title, v.label, v.price),
+  })),
+}));
 
 export function getProductsByCategory(category: 'pf' | 'pj' | 'oab' | 'promocao'): Product[] {
   return productsList.filter(p => p.category === category);

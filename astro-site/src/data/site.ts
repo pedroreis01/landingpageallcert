@@ -72,3 +72,10 @@ export const localLinks = [
   { href: '/certificado-digital-centro-bh', label: 'Certificado Digital no Centro de BH' },
   { href: '/blog', label: 'Blog AllCert' },
 ] as const;
+
+/** Link do WhatsApp com mensagem de compra preenchida. Aceita preço com ou sem "R$". */
+export function whatsappCompra(titulo: string, variante: string, preco: string): string {
+  const valor = preco.replace(/^R\$\s*/, '');
+  const msg = `Olá! Quero comprar o certificado ${titulo} - ${variante} (R$ ${valor}).`;
+  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+}
