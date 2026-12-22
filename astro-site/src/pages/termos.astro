@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+const h2 = 'mt-10 text-xl font-bold tracking-tight text-ink';
+const p = 'mt-4 leading-relaxed text-ink-soft';
+const ul = 'mt-4 list-disc space-y-2 pl-6 leading-relaxed text-ink-soft';
+const a = 'font-semibold text-primary';
+---
+
+<Base
+  title="Termos de Uso | AllCert"
+  description="Termos de Uso da AllCert Certificados Digitais: compra, emissão, pagamento, reembolso e atendimento."
+>
+  <Header />
+  <main class="bg-white">
+    <div class="mx-auto max-w-3xl px-4 py-16">
+      <h1 class="text-3xl font-bold tracking-tight text-ink">Termos de Uso</h1>
+      <p class={p}>
+        Estes termos explicam, de forma direta, como funcionam o uso deste site e a compra de
+        certificados digitais com a {site.legalName}. Ao usar o site ou contratar nossos serviços,
+        você concorda com as regras abaixo.
+      </p>
+
+      <h2 class={h2}>1. Quem somos</h2>
+      <p class={p}>
+        A {site.legalName} (CNPJ {site.cnpj}) é uma Autoridade de Registro (AR AllCert) vinculada
+        à Autoridade Certificadora Soluti (AC Soluti), dentro da Infraestrutura de Chaves Públicas
+        Brasileira (ICP-Brasil). Nosso papel é atender você, conferir sua identidade e seus
+        documentos e solicitar a emissão do certificado à AC.
+      </p>
+
+      <h2 class={h2}>2. Uso do site</h2>
+      <p class={p}>
+        O site serve para informar sobre nossos produtos e facilitar o contato e a compra. Você se
+        compromete a fornecer informações verdadeiras e a não usar o site para fins ilegais ou
+        que prejudiquem seu funcionamento. Textos, marcas e imagens pertencem à AllCert ou a seus
+        parceiros e não podem ser copiados sem autorização. Preços e condições podem mudar sem
+        aviso prévio, valendo os informados no momento da contratação.
+      </p>
+
+      <h2 class={h2}>3. Compra e emissão de certificados</h2>
+      <ul class={ul}>
+        <li>
+          <strong>Validação:</strong> para emitir o certificado, a ICP-Brasil exige a confirmação
+          da sua identidade, feita por videoconferência ou presencialmente, conforme o produto e a
+          sua escolha.
+        </li>
+        <li>
+          <strong>Documentos:</strong> pessoa física apresenta documento oficial de identificação
+          com foto e CPF; para e-CNPJ, também os documentos da empresa (como contrato social ou
+          ato constitutivo) e do representante legal. Podemos pedir documentos adicionais quando
+          as normas exigirem.
+        </li>
+        <li>
+          <strong>Prazos:</strong> após a aprovação da validação, a emissão costuma ocorrer no
+          mesmo dia. Pendências na documentação ou no agendamento podem atrasar o processo.
+        </li>
+        <li>
+          <strong>Emissão e validade:</strong> o certificado é emitido pela AC Soluti. A validade
+          (por exemplo, 1, 2 ou 3 anos) depende do produto contratado e começa a contar a partir
+          da emissão.
+        </li>
+      </ul>
+
+      <h2 class={h2}>4. Pagamento e reembolso</h2>
+      <ul class={ul}>
+        <li>
+          <strong>Direito de arrependimento:</strong> em compras feitas fora de loja física (site,
+          WhatsApp, telefone), você pode desistir em até 7 dias da contratação, conforme o art. 49
+          do Código de Defesa do Consumidor, desde que o certificado ainda não tenha sido emitido.
+          Nesse caso, devolvemos o valor pago.
+        </li>
+        <li>
+          <strong>Após a emissão:</strong> não há reembolso, pois o certificado é personalíssimo —
+          gerado exclusivamente para o titular e impossível de reaproveitar.
+        </li>
+        <li>
+          <strong>Revogação:</strong> o titular pode pedir a revogação do certificado a qualquer
+          momento (por exemplo, em caso de perda, roubo ou suspeita de uso indevido). A revogação
+          não gera reembolso.
+        </li>
+      </ul>
+
+      <h2 class={h2}>5. Atendimento e comunicações pelo WhatsApp</h2>
+      <p class={p}>
+        Nosso atendimento é feito principalmente pelo WhatsApp
+        ({site.phoneSecondaryDisplay}). Ao fornecer seu número, você concorda em receber
+        mensagens relacionadas ao seu certificado, inclusive pela API oficial do WhatsApp Business,
+        como avisos de vencimento, lembretes de renovação e mensagens de atendimento.
+      </p>
+      <p class={p}>
+        Se não quiser mais receber essas mensagens, basta responder “PARAR” no próprio WhatsApp ou
+        escrever para <a class={a} href={`mailto:${site.email}`}>{site.email}</a>. Atenderemos o
+        pedido sem custo.
+      </p>
+
+      <h2 class={h2}>6. Responsabilidades do titular</h2>
+      <ul class={ul}>
+        <li>Guardar em segurança a senha, o PIN e o PUK do certificado, sem compartilhá-los.</li>
+        <li>Cuidar da mídia (token, cartão ou arquivo A1) e manter cópia de segurança quando aplicável.</li>
+        <li>Pedir a revogação imediatamente em caso de perda, roubo ou suspeita de uso indevido.</li>
+        <li>Manter seus dados cadastrais atualizados.</li>
+      </ul>
+      <p class={p}>
+        Atos praticados com o certificado são de responsabilidade do titular. A AllCert não tem
+        acesso à sua senha e não consegue recuperá-la.
+      </p>
+
+      <h2 class={h2}>7. Privacidade</h2>
+      <p class={p}>
+        O tratamento dos seus dados pessoais segue a LGPD e está descrito na nossa
+        <a class={a} href="/privacidade">Política de Privacidade</a>.
+      </p>
+
+      <h2 class={h2}>8. Alterações destes termos</h2>
+      <p class={p}>
+        Podemos atualizar estes termos a qualquer momento. A versão vigente é sempre a publicada
+        nesta página.
+      </p>
+      <p class={p}><strong>Atualizado em 21/12/2026.</strong></p>
+
+      <h2 class={h2}>9. Contato e foro</h2>
+      <p class={p}>
+        Dúvidas? Fale com a gente pelo e-mail
+        <a class={a} href={`mailto:${site.email}`}>{site.email}</a>, pelo telefone
+        <a class={a} href={site.phoneHref}>{site.phoneDisplay}</a>, pelo
+        <a class={a} href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a> ou no endereço
+        {site.address}.
+      </p>
+      <p class={p}>
+        Fica eleito o foro da comarca de Belo Horizonte/MG para resolver eventuais questões
+        relacionadas a estes termos, sem prejuízo do direito do consumidor de ajuizar ação no foro
+        do seu domicílio.
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Base>
